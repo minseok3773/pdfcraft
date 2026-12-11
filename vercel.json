@@ -1,0 +1,23 @@
+{
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/yakkuk/:path*", "destination": "https://minseok3773.github.io/yakkuk/:path*" },
+    { "source": "/koyuk/:path*", "destination": "https://minseok3773.github.io/koyuk/:path*" },
+    { "source": "/bokmu/:path*", "destination": "https://minseok3773.github.io/bokmu/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "same-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ]
+}
